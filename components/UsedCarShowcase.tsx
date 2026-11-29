@@ -34,7 +34,8 @@ function cardCaptions(car: UsedCarListing): { k: string; v: string }[] {
 function shortIntro(car: UsedCarListing): string {
   const src = (car.description || '').replace(/\s+/g, ' ').trim();
   if (src) {
-    const sentences = src.match(/[^.!?]+[.!?]?/g) || [src];
+    // Chỉ coi là hết câu khi sau dấu chấm là khoảng trắng hoặc hết chuỗi (giữ nguyên số như 24.700 km)
+    const sentences = src.split(/(?<=[.!?])\s+/);
     const two = sentences.slice(0, 2).join(' ').trim();
     return two.length > 220 ? `${two.slice(0, 217).trimEnd()}…` : two;
   }
