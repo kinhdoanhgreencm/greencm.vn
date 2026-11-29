@@ -154,70 +154,16 @@ function FilterSelect({ value, onChange, options, label, highlight = true }: {
   );
 }
 
-/* ---------- Nhờ tìm xe: Zalo / gọi trước, form 2 ô cho ai không dùng Zalo ---------- */
+/* ---------- Nhờ tìm xe: chỉ nhắn Zalo ---------- */
 function FindCarBlock() {
-  const [phone, setPhone] = useState('');
-  const [model, setModel] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
-  const [msg, setMsg] = useState('');
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const clean = phone.replace(/\s+/g, '');
-    if (!/^(0|\+84)[35789][0-9]{8}$/.test(clean)) {
-      setState('error'); setMsg('Số điện thoại chưa đúng.'); return;
-    }
-    setState('sending');
-    try {
-      const res = await fetch('/api/forms', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formType: 'find-car', name: 'Khách nhờ tìm xe (Lướt Auto)', phone: clean, carInterest: model || 'Chưa chọn' }),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || 'Gửi chưa được');
-      setState('done'); setPhone(''); setModel('');
-    } catch (err) {
-      setState('error'); setMsg(err instanceof Error ? err.message : 'Gửi chưa được, anh/chị gọi 0916 513 720 giúp Lướt Auto.');
-    }
-  };
-
   return (
-    <div className="grid gap-6 rounded-card border border-line bg-surface p-6 md:grid-cols-2 md:gap-10 md:p-8">
+    <div className="grid items-center gap-6 rounded-card border border-line bg-surface p-6 md:grid-cols-[1fr_auto] md:p-8">
       <div>
         <span className="gcm-label">Tìm xe theo yêu cầu</span>
         <h2 className="gcm-h2 mt-2">Chưa thấy xe ưng ý?</h2>
-        <p className="mt-2 text-ink-soft">Nhắn Lướt Auto dòng xe, màu và tầm giá bạn cần. Có xe phù hợp về, Lướt Auto báo bạn trước khi đăng lên trang.</p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <a href={ZALO} target="_blank" rel="noopener noreferrer" className="gcm-btn"><MessageCircle size={18} /> Nhắn Zalo</a>
-          <a href={HOTLINE} className="gcm-btn-ghost"><Phone size={18} /> 0916 513 720</a>
-        </div>
+        <p className="mt-2 max-w-[60ch] text-ink-soft">Nhắn Lướt Auto dòng xe, màu và tầm giá bạn cần. Có xe phù hợp về, Lướt Auto báo bạn trước khi đăng lên trang.</p>
       </div>
-
-      <form onSubmit={submit} className="border-t border-line pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
-        <p className="text-sm font-semibold text-navy">Hoặc để lại số, Lướt Auto gọi lại</p>
-        {state === 'done' ? (
-          <p className="mt-4 flex items-start gap-2 rounded-panel bg-tint p-4 text-sm text-ink">
-            <Check size={18} className="mt-0.5 shrink-0 text-ocean" /> Đã nhận. Lướt Auto sẽ gọi lại cho bạn trong giờ làm việc.
-          </p>
-        ) : (
-          <div className="mt-4 space-y-3">
-            <label className="block">
-              <span className="mb-1 block text-sm text-ink-soft">Số điện thoại</span>
-              <input type="tel" inputMode="tel" autoComplete="tel" required className="gcm-input" placeholder="09xx xxx xxx"
-                value={phone} onChange={(e) => { setPhone(e.target.value); if (state === 'error') setState('idle'); }} />
-            </label>
-            <label className="block">
-              <span className="mb-1 block text-sm text-ink-soft">Dòng xe quan tâm</span>
-              <FilterSelect label="Dòng xe quan tâm" highlight={false} value={model} onChange={setModel}
-                options={[{ value: '', label: 'Chưa chọn' }, ...MODEL_OPTIONS.map((m) => ({ value: m, label: `VinFast ${m}` }))]} />
-            </label>
-            {state === 'error' && <p className="text-sm text-red-700">{msg}</p>}
-            <button type="submit" disabled={state === 'sending'} className="gcm-btn w-full">
-              {state === 'sending' ? 'Đang gửi…' : 'Gọi lại cho tôi'}
-            </button>
-          </div>
-        )}
-      </form>
+      <a href={ZALO} target="_blank" rel="noopener noreferrer" className="gcm-btn gcm-btn-lg"><MessageCircle size={18} /> Nhắn Zalo tìm xe</a>
     </div>
   );
 }
