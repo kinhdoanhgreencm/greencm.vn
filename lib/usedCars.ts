@@ -78,6 +78,13 @@ function mapRow(row: UsedCarRow): UsedCarListing {
   };
 }
 
+/**
+ * Trang xe được dựng sẵn và làm mới định kỳ. Khi làm mới mà Supabase lỗi, chế độ strict ném lỗi
+ * để Next giữ bản đang chạy, thay vì lưu đệm một trang rỗng hoặc trang 404.
+ * Lúc build thì không ném lỗi, để máy chưa cấu hình Supabase vẫn build được.
+ */
+const IS_BUILD = process.env.NEXT_PHASE === 'phase-production-build';
+
 /** Tin đã bán giữ cho Google lập chỉ mục bao nhiêu ngày, sau đó noindex và rời sitemap. */
 export const SOLD_INDEX_DAYS = 60;
 
@@ -157,7 +164,7 @@ export function hasAnyUsedCarFilter(searchParams: Record<string, string | string
  * Lấy danh sách xe đang bán (status='available'), áp dụng bộ lọc nếu có.
  * Dùng cho trang danh sách /xe-vinfast-cu (server component).
  */
-export async function getAvailableUsedCars(filters: UsedCarFilters = {}): Promise<UsedCarListing[]> {
+export async function getAvailableUsedCars(filters: UsedCarFilters = {}, opts: { strict?: boolean } = {}): Promise<UsedCarListing[]> {
   // Xe đã cọc vẫn hiện (gắn nhãn) để khách thấy xe có người mua thật
   let query = supabase
     .from('used_cars')
@@ -194,6 +201,7 @@ export async function getAvailableUsedCars(filters: UsedCarFilters = {}): Promis
   const { data, error } = await query;
   if (error) {
     console.error('getAvailableUsedCars error:', error.message);
+    if (opts.strict && !IS_BUILD) throw new Error(`Không đọc được kho xe: ${error.message}`);
     return [];
   }
   return (data as UsedCarRow[]).map(mapRow);
@@ -203,7 +211,7 @@ export async function getAvailableUsedCars(filters: UsedCarFilters = {}): Promis
  * Lấy 1 xe theo slug — không giới hạn theo status, vì xe đã bán vẫn cần hiển thị
  * (gắn nhãn "Đã bán") để giữ tín hiệu SEO cho các truy vấn dạng "VF8 giá bao nhiêu".
  */
-export async function getUsedCarBySlug(slug: string): Promise<UsedCarListing | null> {
+export async function getUsedCarBySlug(slug: string, opts: { strict?: boolean } = {}): Promise<UsedCarListing | null> {
   const { data, error } = await supabase
     .from('used_cars')
     .select('*')
@@ -211,7 +219,10 @@ export async function getUsedCarBySlug(slug: string): Promise<UsedCarListing | n
     .maybeSingle();
 
   if (error || !data) {
-    if (error) console.error('getUsedCarBySlug error:', error.message);
+    if (error) {
+      console.error('getUsedCarBySlug error:', error.message);
+      if (opts.strict && !IS_BUILD) throw new Error(`Không đọc được tin xe: ${error.message}`);
+    }
     return null;
   }
   return mapRow(data as UsedCarRow);

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowDown, MapPin } from 'lucide-react';
@@ -48,34 +48,12 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
   const images = car.images && car.images.length > 0 ? car.images : [{ url: FALLBACK_IMAGE, alt: usedCarTitle(car) }];
   const n = images.length;
   const [active, setActive] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
   const touchX = useRef<number | null>(null);
   const captions = cardCaptions(car);
   const title = usedCarTitle(car);
 
-  const go = useCallback(
-    (to: number) => {
-      const next = ((to % n) + n) % n;
-      if (next === active) return;
-      setPrev(active);
-      setActive(next);
-    },
-    [active, n],
-  );
-
-  // Sau khi ảnh mới hiện xong thì bỏ lớp ảnh cũ
-  useEffect(() => {
-    if (prev === null) return;
-    const t = setTimeout(() => setPrev(null), 700);
-    return () => clearTimeout(t);
-  }, [prev, active]);
-
-  // Tải trước ảnh kế tiếp để bấm sang không bị trống
-  useEffect(() => {
-    if (n < 2) return;
-    const img = new window.Image();
-    img.src = images[(active + 1) % n].url;
-  }, [active, n, images]);
+  // Đổi ảnh ngay, không hiệu ứng chờ: mọi ảnh lớn đã nằm sẵn trong khung
+  const go = useCallback((to: number) => setActive(((to % n) + n) % n), [n]);
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight') go(active + 1);
@@ -98,7 +76,7 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
       </div>
       <div className="relative h-px flex-1 bg-line-strong" aria-hidden="true">
         <span
-          className="absolute inset-y-[-1px] left-0 bg-navy transition-[width] duration-700 motion-reduce:transition-none"
+          className="absolute inset-y-[-1px] left-0 bg-navy transition-[width] duration-200 motion-reduce:transition-none"
           style={{ width: `${((active + 1) / n) * 100}%` }}
         />
       </div>
@@ -120,7 +98,7 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
         <nav aria-label="Đường dẫn" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-ink-mute">
           <Link href="/" className="transition-colors hover:text-navy">Trang chủ</Link>
           <ChevronRight size={14} aria-hidden="true" />
-          <Link href="/xe-vinfast-cu" className="transition-colors hover:text-navy">Lướt Auto</Link>
+          <Link href="/xe-vinfast-cu" className="transition-colors hover:text-navy">Xe VinFast cũ</Link>
         </nav>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
@@ -185,18 +163,22 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
             }}
           >
             <div className="gcm-photo aspect-[4/3] bg-tint">
-              {prev !== null && (
-                <Image key={`m-${prev}`} src={images[prev].url} alt="" fill sizes="(max-width: 1024px) 100vw, 640px" className="object-cover" />
-              )}
-              <Image
-                key={`m-${active}`}
-                src={images[active].url}
-                alt={images[active].alt || `${title}, ảnh ${active + 1}`}
-                fill
-                priority={active === 0}
-                sizes="(max-width: 1024px) 100vw, 640px"
-                className={`object-cover ${prev !== null ? 'animate-showcase-in motion-reduce:animate-none' : ''}`}
-              />
+              {/* Nền mờ cùng ảnh, để ảnh dọc không có hai dải trống */}
+              <Image src={images[active].url} alt="" fill sizes="64px" aria-hidden="true" className="scale-110 object-cover opacity-50 blur-2xl" />
+              {/* Tất cả ảnh tải sẵn và chồng lên nhau, chỉ hiện ảnh đang chọn: lướt là đổi ngay */}
+              {images.map((img, i) => (
+                <Image
+                  key={img.url + i}
+                  src={img.url}
+                  alt={i === active ? img.alt || `${title}, ảnh ${i + 1}` : ''}
+                  aria-hidden={i !== active}
+                  fill
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : 'eager'}
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                  className={`object-contain ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
               {car.status === 'sold' && (
                 <div className="absolute inset-0 flex items-center justify-center bg-white/60">
                   <span className="rounded-full bg-navy px-4 py-1.5 text-lg font-semibold text-white">Đã bán</span>
@@ -207,7 +189,7 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
             {n > 1 && (
               <div className="mt-4 overflow-hidden [mask-image:linear-gradient(90deg,#000_88%,transparent)]">
                 <ol
-                  className="flex gap-[var(--card-gap)] transition-transform duration-700 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none"
+                  className="flex gap-[var(--card-gap)] transition-transform duration-200 ease-out motion-reduce:transition-none"
                   style={{ transform: `translateX(calc(-${active + 1} * (var(--card-w) + var(--card-gap))))` }}
                 >
                   {strip.map((img, i) => {
@@ -223,13 +205,13 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
                           aria-label={`Xem ảnh ${idx + 1} trên ${n}`}
                           className="group block w-full text-left"
                         >
-                          <span className="relative block aspect-[4/3] overflow-hidden rounded-[14px] bg-tint ring-1 ring-line transition-all duration-300 group-hover:-translate-y-1 group-hover:ring-navy/40">
+                          <span className="relative block aspect-[4/3] overflow-hidden rounded-[14px] bg-tint ring-1 ring-line transition-all duration-200 group-hover:-translate-y-1 group-hover:ring-navy/40">
                             <Image
                               src={img.url}
                               alt=""
                               fill
                               sizes="180px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              className="object-contain"
                             />
                           </span>
                           <span className="mt-2 block text-[0.6875rem] text-ink-mute">Ảnh {pad(idx + 1)} · {cap.k}</span>

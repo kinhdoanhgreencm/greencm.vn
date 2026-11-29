@@ -9,7 +9,7 @@ import { UsedCarListing as UsedCarListingType, FaqItem } from '../../types';
 
 interface XeVinfastCuClientProps {
   cars: UsedCarListingType[];
-  hasActiveFilters: boolean;
+  hasActiveFilters?: boolean;
   faq: FaqItem[];
   basePath?: string;
   hero?: UsedCarHero;
@@ -18,14 +18,14 @@ interface XeVinfastCuClientProps {
   faqTitle?: string;
 }
 
-export default function XeVinfastCuClient({ cars, hasActiveFilters, faq, ...rest }: XeVinfastCuClientProps) {
+export default function XeVinfastCuClient({ cars, faq, ...rest }: XeVinfastCuClientProps) {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen">
       <Header onLoginClick={() => setIsAuthOpen(true)} />
       <main className="flex-grow">
-        <UsedCarListing cars={cars} hasActiveFilters={hasActiveFilters} faq={faq} {...rest} />
+        <UsedCarListing cars={cars} faq={faq} {...rest} />
       </main>
       <Footer />
       {isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}

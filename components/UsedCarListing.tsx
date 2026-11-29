@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -23,7 +22,8 @@ export interface UsedCarHero {
 
 interface UsedCarListingProps {
   cars: UsedCarListingType[];
-  hasActiveFilters: boolean;
+  /** Không còn dùng: bộ lọc chạy trên trình duyệt để trang được lưu đệm */
+  hasActiveFilters?: boolean;
   faq?: FaqItem[];
   /** Đường dẫn trang đang xem, để bộ lọc giữ nguyên trang (mặc định /xe-vinfast-cu) */
   basePath?: string;
@@ -39,10 +39,10 @@ interface UsedCarListingProps {
 
 const DEFAULT_HERO: UsedCarHero = {
   eyebrow: 'Lướt Auto · thuộc GCM',
-  title: <><span className="block">Lướt Auto</span><span className="gcm-accent mt-1 block text-[0.6em] leading-tight">Xe VinFast cũ đã kiểm định</span></>,
-  summary: 'Mỗi tin ghi rõ mua pin hay thuê pin, biển số, odo và trang bị theo xe. Xem xe, lái thử tại Lướt Auto, hỗ trợ trả góp ngân hàng.',
+  title: <><span className="block">Xe VinFast cũ TP.HCM</span><span className="gcm-accent mt-1 block text-[0.6em] leading-tight">Đã kiểm định, ghi rõ pin và biển số</span></>,
+  summary: 'Xe VinFast đã qua sử dụng đang ở TP.HCM. Mỗi tin ghi rõ mua pin hay thuê pin, biển số, odo và trang bị theo xe. Hẹn xem xe, lái thử tại chỗ, hỗ trợ trả góp ngân hàng và sang tên.',
   image: '/images/xe/vf6.webp',
-  crumbs: [{ href: '/xe-vinfast-cu', label: 'Lướt Auto' }],
+  crumbs: [{ href: '/xe-vinfast-cu', label: 'Xe VinFast cũ' }],
 };
 
 const MODEL_OPTIONS = ['VF2', 'VF3', 'VF5', 'VF6', 'VF7', 'VF8', 'VF9', 'VF e34', 'Limo Green', 'Minio Green', 'Herio Green', 'Nerio Green'];
@@ -63,6 +63,17 @@ const SORTS = [
   { value: 'odo', label: 'Đi ít nhất' },
 ];
 
+const EMPTY_FILTERS = { model: '', priceBand: '', batteryOwnership: '', plateColor: '', maxOdoKm: '' };
+type FilterKey = keyof typeof EMPTY_FILTERS;
+const FILTER_KEYS: Record<FilterKey, string> = { model: 'dong-xe', priceBand: 'gia', batteryOwnership: 'pin', plateColor: 'bien', maxOdoKm: 'odo' };
+const PRICE_BANDS: Record<string, [number, number | null]> = {
+  'under-300': [0, 300_000_000],
+  '300-500': [300_000_000, 500_000_000],
+  '500-800': [500_000_000, 800_000_000],
+  '800-1200': [800_000_000, 1_200_000_000],
+  'over-1200': [1_200_000_000, null],
+};
+
 const ZALO = 'https://zalo.me/0916513720';
 const HOTLINE = 'tel:0916513720';
 
@@ -79,16 +90,20 @@ function CarCard({ car }: { car: UsedCarListingType }) {
   return (
     <article className="group gcm-card gcm-card-hover flex h-full flex-col overflow-hidden">
       <Link href={href} className="flex flex-1 flex-col" aria-label={`Xem ${title}`}>
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-tint-strong">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-tint-strong">
           {cover && !imgError ? (
-            <Image
-              src={cover}
-              alt={`${title} cũ tại Lướt Auto`}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-              onError={() => setImgError(true)}
-            />
+            <>
+              {/* Nền mờ cùng ảnh cho ảnh dọc; ảnh chính hiện trọn xe, không cắt */}
+              <Image src={cover} alt="" fill sizes="48px" aria-hidden="true" className="scale-110 object-cover opacity-50 blur-2xl" />
+              <Image
+                src={cover}
+                alt={`${title} cũ tại Lướt Auto`}
+                fill
+                className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+                onError={() => setImgError(true)}
+              />
+            </>
           ) : (
             <div className="flex h-full items-center justify-center text-ink-mute"><Car size={40} strokeWidth={1.5} /></div>
           )}
@@ -169,30 +184,44 @@ function FindCarBlock() {
 }
 
 const UsedCarListing: React.FC<UsedCarListingProps> = ({
-  cars, hasActiveFilters, faq = [], basePath = '/xe-vinfast-cu', hero = DEFAULT_HERO,
+  cars: allCars, faq = [], basePath = '/xe-vinfast-cu', hero = DEFAULT_HERO,
   listTitle = 'Xe đang bán', localSection, faqTitle = 'Câu hỏi thường gặp khi mua xe điện cũ',
 }) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
   const [sort, setSort] = useState('moi');
+  const [current, setCurrent] = useState(EMPTY_FILTERS);
 
-  const current = {
-    model: searchParams.get('dong-xe') || '',
-    priceBand: searchParams.get('gia') || '',
-    batteryOwnership: searchParams.get('pin') || '',
-    plateColor: searchParams.get('bien') || '',
-    maxOdoKm: searchParams.get('odo') || '',
-  };
+  // Trang được dựng sẵn với toàn bộ xe; bộ lọc đọc từ đường dẫn sau khi tải xong
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const next = { ...EMPTY_FILTERS };
+    (Object.keys(FILTER_KEYS) as FilterKey[]).forEach((k) => { next[k] = sp.get(FILTER_KEYS[k]) || ''; });
+    if (Object.values(next).some(Boolean)) setCurrent(next);
+  }, []);
 
-  const KEYS: Record<keyof typeof current, string> = { model: 'dong-xe', priceBand: 'gia', batteryOwnership: 'pin', plateColor: 'bien', maxOdoKm: 'odo' };
-
-  const setFilter = (key: keyof typeof current, value: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (value) params.set(KEYS[key], value);
-    else params.delete(KEYS[key]);
+  const applyFilters = (next: typeof EMPTY_FILTERS) => {
+    setCurrent(next);
+    const params = new URLSearchParams();
+    (Object.keys(FILTER_KEYS) as FilterKey[]).forEach((k) => { if (next[k]) params.set(FILTER_KEYS[k], next[k]); });
     const qs = params.toString();
-    router.push(qs ? `${basePath}?${qs}#danh-sach` : `${basePath}#danh-sach`, { scroll: false });
+    window.history.replaceState(null, '', qs ? `${basePath}?${qs}#danh-sach` : `${basePath}#danh-sach`);
   };
+
+  const setFilter = (key: FilterKey, value: string) => applyFilters({ ...current, [key]: value });
+
+  const hasActiveFilters = Object.values(current).some(Boolean);
+
+  const cars = useMemo(() => {
+    const band = current.priceBand ? PRICE_BANDS[current.priceBand] : null;
+    const maxOdo = current.maxOdoKm ? parseInt(current.maxOdoKm, 10) : NaN;
+    return allCars.filter((c) => {
+      if (current.model && c.model.trim().toLowerCase() !== current.model.trim().toLowerCase()) return false;
+      if (current.batteryOwnership && c.batteryOwnership !== current.batteryOwnership) return false;
+      if (current.plateColor && c.plateColor !== current.plateColor) return false;
+      if (!Number.isNaN(maxOdo) && c.odoKm > maxOdo) return false;
+      if (band && (c.price < band[0] || (band[1] !== null && c.price >= band[1]))) return false;
+      return true;
+    });
+  }, [allCars, current]);
 
   const sorted = useMemo(() => {
     const list = [...cars];
@@ -265,7 +294,7 @@ const UsedCarListing: React.FC<UsedCarListingProps> = ({
             <FilterSelect label="Odo" value={current.maxOdoKm} onChange={(v) => setFilter('maxOdoKm', v)}
               options={[{ value: '', label: 'Mọi số km' }, { value: '10000', label: 'Odo dưới 10.000 km' }, { value: '30000', label: 'Odo dưới 30.000 km' }, { value: '50000', label: 'Odo dưới 50.000 km' }]} />
             {hasActiveFilters && (
-              <button type="button" onClick={() => router.push(`${basePath}#danh-sach`, { scroll: false })}
+              <button type="button" onClick={() => applyFilters(EMPTY_FILTERS)}
                 className="col-span-2 inline-flex items-center justify-center gap-1 text-sm font-medium text-ocean hover:text-ocean-deep md:col-span-1 md:px-2">
                 <X size={16} /> Xoá lọc
               </button>

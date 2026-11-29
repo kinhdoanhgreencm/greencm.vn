@@ -15,6 +15,12 @@ const nextConfig = {
         destination: '/xe-vinfast-cu',
         permanent: true,
       },
+      // Toàn bộ xe đang ở TP.HCM nên /xe-vinfast-cu là trang TP.HCM; tách lại khi có xe ở vùng khác
+      {
+        source: '/xe-vinfast-cu/tp-hcm',
+        destination: '/xe-vinfast-cu',
+        permanent: true,
+      },
       // Đã ngừng dịch vụ cho thuê xe
       {
         source: '/thue-xe',

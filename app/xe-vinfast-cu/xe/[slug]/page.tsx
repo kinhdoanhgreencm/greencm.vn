@@ -3,13 +3,21 @@ import { OG_BASE, OG_IMAGES } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import XeChiTietClient from './XeChiTietClient';
 import { BreadcrumbSchema, CarSchema } from '../../../../components/SchemaMarkup';
-import { getUsedCarBySlug, getSimilarUsedCars, isStaleSold } from '../../../../lib/usedCars';
+import { getUsedCarBySlug, getSimilarUsedCars, isStaleSold, getAllUsedCarSlugsForSitemap } from '../../../../lib/usedCars';
 import { usedCarSeoTitle, usedCarSeoDescription } from '../../../../lib/usedCarLabels';
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greencm.vn';
 
 // Ảnh mặc định khi xe chưa có ảnh thật: bản nén 1200x630
 const DEFAULT_CAR_OG_IMAGE = OG_IMAGES.otoVinFast;
+
+// Dựng sẵn và lưu đệm 5 phút; trang quản trị gọi revalidatePath khi sửa tin
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const cars = await getAllUsedCarSlugsForSitemap();
+  return cars.map((c) => ({ slug: c.slug }));
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,7 +29,7 @@ function buildCarTitle(car: NonNullable<Awaited<ReturnType<typeof getUsedCarBySl
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const car = await getUsedCarBySlug(slug);
+  const car = await getUsedCarBySlug(slug, { strict: true });
 
   if (!car) {
     return { title: 'Không tìm thấy xe', robots: { index: false } };
@@ -61,7 +69,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function XeChiTietPage({ params }: PageProps) {
   const { slug } = await params;
-  const car = await getUsedCarBySlug(slug);
+  const car = await getUsedCarBySlug(slug, { strict: true });
 
   if (!car) {
     notFound();
@@ -76,12 +84,12 @@ export default async function XeChiTietPage({ params }: PageProps) {
       <BreadcrumbSchema
         items={[
           { name: 'Trang chủ', url: '/' },
-          { name: 'Lướt Auto', url: '/xe-vinfast-cu' },
+          { name: 'Xe VinFast cũ', url: '/xe-vinfast-cu' },
           { name: carTitle, url: `/xe-vinfast-cu/xe/${slug}` },
         ]}
       />
       <CarSchema
-        name={`${carTitle}, xe VinFast cũ tại Green CM`}
+        name={`${carTitle} cũ tại Lướt Auto, ${car.region}`}
         url={url}
         model={car.model}
         modelYear={car.modelYear}
