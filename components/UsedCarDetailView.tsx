@@ -1,163 +1,109 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, MessageCircle, MapPin, ArrowUpRight } from 'lucide-react';
+import { Check, MessageCircle, ArrowUpRight, PlayCircle } from 'lucide-react';
 import { usedCarTitle, batteryLabel, freeChargingLabel, plateAreaLabel, formatPrice, COMMITMENTS, usedCarPlace, usedCarSummary } from '../lib/usedCarLabels';
 import { UsedCarListing } from '../types';
-import CustomerForm from './CustomerForm';
-import PageHero from './PageHero';
+import UsedCarShowcase from './UsedCarShowcase';
 
 interface UsedCarDetailViewProps {
   car: UsedCarListing;
   similarCars: UsedCarListing[];
 }
 
-const getFallbackImage = () => 'https://via.placeholder.com/1200x900/0B0F19/00D26A?text=GCM+Car';
+const ZALO_URL = 'https://zalo.me/0916513720';
+const FALLBACK_IMAGE = '/images/home/dau-noi.webp';
 
 const UsedCarDetailView: React.FC<UsedCarDetailViewProps> = ({ car, similarCars }) => {
-  const [activeImage, setActiveImage] = useState(0);
-  const [imageError, setImageError] = useState(false);
-  const images = car.images && car.images.length > 0 ? car.images : [];
-  const carTitle = usedCarTitle(car);
-  const tags = [batteryLabel(car), freeChargingLabel(car)].filter(Boolean) as string[];
   const plate = plateAreaLabel(car);
   const equipment = car.equipment ?? [];
 
+  const specs: { k: string; v: string }[] = [
+    { k: 'Đời xe', v: String(car.modelYear) },
+    ...(car.registrationYear && car.registrationYear !== car.modelYear ? [{ k: 'Đăng ký', v: String(car.registrationYear) }] : []),
+    { k: 'Odo', v: `${car.odoKm.toLocaleString('vi-VN')} km` },
+    ...(batteryLabel(car) ? [{ k: 'Pin', v: batteryLabel(car)! }] : []),
+    ...(plate ? [{ k: 'Biển số', v: plate }] : []),
+    ...(car.color ? [{ k: 'Màu xe', v: car.color }] : []),
+    ...(freeChargingLabel(car) ? [{ k: 'Free sạc', v: car.freeChargingUntil! }] : []),
+    { k: 'Xe đang ở', v: usedCarPlace(car) },
+  ];
+
   return (
     <div className="min-h-screen bg-page">
-      <PageHero
-        eyebrow="Lướt Auto · xe VinFast cũ"
-        title={carTitle}
-        summary={
-          <span className="inline-flex items-center gap-2">
-            <MapPin size={16} /> {usedCarPlace(car)}
-          </span>
-        }
-        crumbs={[{ href: '/xe-vinfast-cu', label: 'Lướt Auto' }]}
-      />
-      <div className="gcm-container pt-8 pb-16 md:pt-10">
+      <UsedCarShowcase car={car} />
+
+      <div id="mo-ta" className="gcm-container scroll-mt-20 pt-12 pb-16 md:pt-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
-          {/* Gallery + specs */}
           <div className="lg:col-span-2">
-            <div className="gcm-photo mb-4 aspect-[16/9]">
-              <Image
-                src={imageError || !images[activeImage] ? getFallbackImage() : images[activeImage].url}
-                alt={images[activeImage]?.alt || `${carTitle} - ảnh thật tại Green CM`}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                onError={() => setImageError(true)}
-              />
-              {car.status === 'sold' && (
-                <div className="absolute inset-0 flex items-center justify-center bg-night-900/70">
-                  <span className="text-2xl font-semibold text-white">Đã bán</span>
+            <p className="gcm-label">Mô tả xe</p>
+            <h2 className="gcm-h2 mt-2 mb-5">{usedCarTitle(car)}</h2>
+
+            <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {specs.map((s) => (
+                <div key={s.k} className="rounded-panel border border-line bg-surface px-4 py-3">
+                  <dt className="text-xs text-ink-mute">{s.k}</dt>
+                  <dd className="mt-0.5 font-semibold tabular text-navy">{s.v}</dd>
                 </div>
-              )}
-              {car.status === 'reserved' && (
-                <span className="absolute left-4 top-4 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">Đã cọc</span>
-              )}
+              ))}
+            </dl>
+
+            <div className="space-y-3 leading-relaxed text-ink-soft">
+              {car.description && <p className="whitespace-pre-line text-ink">{car.description}</p>}
+              <p>{usedCarSummary(car)}</p>
             </div>
 
-            {images.length > 1 && (
-              <div className="grid grid-cols-5 gap-2 mb-8">
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveImage(idx)}
-                    className={`gcm-photo aspect-[16/9] rounded-control border-2 transition-colors ${activeImage === idx ? 'border-sky' : 'border-line hover:border-line-strong'}`}
-                  >
-                    <Image src={img.url} alt={img.alt || `${carTitle} ${idx + 1}`} fill className="object-cover" sizes="120px" />
-                  </button>
-                ))}
+            {equipment.length > 0 && (
+              <div className="mt-8">
+                <h3 className="gcm-h3 mb-3">Xe được trang bị</h3>
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {equipment.map((e) => (
+                    <li key={e} className="flex gap-2 text-ink">
+                      <Check size={18} className="mt-0.5 shrink-0 text-ocean" /> {e}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
-            {/* Thông số */}
-            <div className="gcm-card mb-8 p-6">
-              <h2 className="gcm-h3 mb-4">Thông số xe</h2>
-              {tags.length > 0 && (
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {tags.map((t) => (
-                    <span key={t} className="rounded-control bg-tint px-2.5 py-1 text-sm font-semibold text-ocean-deep">{t}</span>
-                  ))}
-                </div>
-              )}
-              <ul className="space-y-2.5 text-ink">
-                {plate && <li className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-ocean" /><span><span className="text-ink-soft">Biển số:</span> {plate}</span></li>}
-                <li className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-ocean" /><span><span className="text-ink-soft">Odo:</span> <span className="tabular">{car.odoKm.toLocaleString('vi-VN')} km</span></span></li>
-                {equipment.length > 0 && (
-                  <li className="flex gap-2">
-                    <Check size={18} className="mt-0.5 shrink-0 text-ocean" />
-                    <span>
-                      <span className="text-ink-soft">Xe được trang bị:</span>
-                      <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                        {equipment.map((e) => <li key={e}>{e}</li>)}
-                      </ul>
-                    </span>
+            <div className="mt-8 rounded-panel border border-line bg-tint p-5">
+              <p className="font-semibold text-navy">Cam kết của Lướt Auto</p>
+              <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {COMMITMENTS.map((c) => (
+                  <li key={c} className="flex gap-2 text-ink">
+                    <Check size={18} className="mt-0.5 shrink-0 text-ocean" /> {c}
                   </li>
-                )}
+                ))}
               </ul>
-
-              <div className="mt-4 space-y-2 border-t border-line pt-4 text-ink-soft">
-                <p>{usedCarSummary(car)}</p>
-                {car.description && <p className="whitespace-pre-line">{car.description}</p>}
-              </div>
-
-              <div className="mt-5 rounded-panel border border-line bg-tint p-4">
-                <p className="text-sm font-semibold text-navy">Cam kết</p>
-                <p className="mt-1 text-sm text-ink-soft">{COMMITMENTS.map((c, i) => (i ? c.toLowerCase() : c)).join(', ')}.</p>
-                <p className="mt-1 text-sm text-ink-soft">Hỗ trợ trả góp ngân hàng, lái thử xe.</p>
-              </div>
+              <p className="mt-3 text-ink-soft">Hỗ trợ trả góp ngân hàng, lái thử xe.</p>
             </div>
 
             {car.videoUrl && (
-              <div className="mb-8">
-                <h2 className="gcm-h3 mb-4">Video thực tế</h2>
-                <a href={car.videoUrl} target="_blank" rel="noopener noreferrer" className="gcm-link">
-                  Xem video xe thật trên kênh của Lướt Auto →
-                </a>
-              </div>
+              <a href={car.videoUrl} target="_blank" rel="noopener noreferrer" className="gcm-link mt-8">
+                <PlayCircle size={18} /> Xem video xe thật trên kênh của Lướt Auto
+              </a>
             )}
           </div>
 
-          {/* Sidebar: price + CTA */}
+          {/* Giá + Zalo */}
           <div className="lg:col-span-1">
             <div className="gcm-card sticky top-24 p-6">
-              <dl className="mb-6 space-y-3">
-                <div className="flex items-baseline justify-between gap-3">
-                  <dt className="text-sm text-ink-soft">Giá bán</dt>
-                  <dd className="text-3xl font-semibold tabular text-ocean">{formatPrice(car.price)}</dd>
-                </div>
-              </dl>
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-ink-soft">Giá bán</span>
+                <span className="text-3xl font-semibold tabular text-ocean">{formatPrice(car.price)}</span>
+              </div>
 
-              {car.status === 'sold' ? (
-                <div className="mb-6 rounded-panel border border-line bg-tint p-4 text-center text-sm text-ink-soft">
-                  Xe này đã được bán. Xem các xe tương tự bên dưới hoặc để lại yêu cầu tìm xe.
+              {car.status === 'sold' && (
+                <div className="mt-5 rounded-panel border border-line bg-tint p-4 text-center text-ink-soft">
+                  Xe này đã được bán. Xem các xe tương tự bên dưới hoặc nhắn Zalo để nhờ tìm xe.
                 </div>
-              ) : (
-                <a
-                  href="https://zalo.me/0916513720"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="gcm-btn-ghost mb-6 w-full"
-                >
-                  <MessageCircle size={18} /> Hỏi qua Zalo
-                </a>
               )}
 
-              <CustomerForm
-                formType="quote-request"
-                title="Đăng ký xem xe hoặc tư vấn"
-                fields={[
-                  { name: 'carModel', label: 'Xe quan tâm', type: 'text', placeholder: carTitle },
-                ]}
-                submitButtonText="Đăng ký tư vấn"
-                submitButtonClassName="gcm-btn w-full"
-                showSuccessMessage={true}
-              />
+              <a href={ZALO_URL} target="_blank" rel="noopener noreferrer" className="gcm-btn gcm-btn-lg mt-5 w-full">
+                <MessageCircle size={18} /> {car.status === 'sold' ? 'Nhờ tìm xe qua Zalo' : 'Hỏi qua Zalo'}
+              </a>
             </div>
           </div>
         </div>
@@ -174,7 +120,7 @@ const UsedCarDetailView: React.FC<UsedCarDetailViewProps> = ({ car, similarCars 
                 >
                   <div className="gcm-photo aspect-[16/9] rounded-none">
                     <Image
-                      src={similar.images?.[0]?.url || getFallbackImage()}
+                      src={similar.images?.[0]?.url || FALLBACK_IMAGE}
                       alt={`${similar.brand} ${similar.model} ${similar.modelYear}`}
                       fill
                       className="object-cover"

@@ -93,10 +93,16 @@ const config: Config = {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
+        // Ảnh nền trang xe cũ: ảnh mới hiện dần, thu nhẹ về cỡ thật
+        showcaseIn: {
+          '0%': { opacity: '0', transform: 'scale(1.06)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
       },
       animation: {
         'slide-down': 'slideDown 0.4s ease-out forwards',
         'fade-in': 'fadeIn 0.5s ease-out forwards',
+        'showcase-in': 'showcaseIn 0.7s cubic-bezier(.22,.8,.24,1) both',
         floaty: 'floaty 6s ease-in-out infinite',
         drift: 'drift 40s linear infinite',
       },
