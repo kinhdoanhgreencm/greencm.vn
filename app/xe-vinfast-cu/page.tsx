@@ -5,7 +5,7 @@ import { OG_BASE } from '@/lib/seo';
 import XeVinfastCuClient from './XeVinfastCuClient';
 import { BreadcrumbSchema, ItemListSchema } from '../../components/SchemaMarkup';
 import { getAvailableUsedCars } from '../../lib/usedCars';
-import { formatPrice } from '../../lib/usedCarLabels';
+import { USED_CAR_MODEL_PAGES, MODEL_MIN_CARS_TO_INDEX, carsOfModel, priceRange, stockRows, todayLabels, uniq, wardsOf } from '../../lib/usedCarModels';
 import { BLOG_POSTS } from '../../constants';
 import type { UsedCarListing, FaqItem } from '../../types';
 
@@ -15,62 +15,6 @@ const PATH = '/xe-vinfast-cu';
 // Trang dựng sẵn, làm mới mỗi 5 phút; trang quản trị gọi revalidatePath khi sửa tin.
 // Bộ lọc (?dong-xe=, ?gia=...) chạy trên trình duyệt, canonical luôn trỏ về trang này.
 export const revalidate = 300;
-
-/* ---------- Số liệu rút từ kho đang bán ---------- */
-
-const uniq = <T,>(list: T[]) => Array.from(new Set(list));
-
-function priceRange(cars: UsedCarListing[]): string {
-  const prices = cars.map((c) => c.price);
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
-  return min === max ? formatPrice(min) : `${formatPrice(min)} đến ${formatPrice(max)}`;
-}
-
-function wardsOf(cars: UsedCarListing[]): string[] {
-  return uniq(cars.map((c) => (c.ward || '').replace(/^(P\.|Phường)\s*/i, '').trim()).filter(Boolean));
-}
-
-interface ModelRow {
-  model: string;
-  count: number;
-  years: string;
-  battery: string;
-  odo: string;
-  price: string;
-}
-
-function modelRows(cars: UsedCarListing[]): ModelRow[] {
-  const groups = new Map<string, UsedCarListing[]>();
-  cars.forEach((c) => {
-    const key = c.model.trim();
-    groups.set(key, [...(groups.get(key) || []), c]);
-  });
-  return Array.from(groups.entries())
-    .map(([model, list]) => {
-      const years = uniq(list.map((c) => c.modelYear)).sort();
-      const odos = list.map((c) => c.odoKm);
-      const km = (n: number) => n.toLocaleString('vi-VN');
-      const pins = uniq(list.map((c) => (c.batteryOwnership === 'purchased' ? 'Mua pin' : c.batteryOwnership === 'leased' ? 'Thuê pin' : '')).filter(Boolean));
-      return {
-        model,
-        count: list.length,
-        years: years.length > 1 ? `${years[0]} đến ${years[years.length - 1]}` : String(years[0]),
-        battery: pins.join(', ') || 'Xem trong tin',
-        odo: Math.min(...odos) === Math.max(...odos) ? `${km(odos[0])} km` : `${km(Math.min(...odos))} đến ${km(Math.max(...odos))} km`,
-        price: priceRange(list),
-        minPrice: Math.min(...list.map((c) => c.price)),
-      };
-    })
-    .sort((a, b) => a.minPrice - b.minPrice);
-}
-
-/** "11/2026" và "29/11/2026" theo giờ Việt Nam */
-function todayLabels() {
-  const parts = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date());
-  const get = (t: string) => parts.find((p) => p.type === t)?.value || '';
-  return { month: `${get('month')}/${get('year')}`, day: `${get('day')}/${get('month')}/${get('year')}` };
-}
 
 /* ---------- Metadata ---------- */
 
@@ -83,7 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = `${stock} Mỗi tin ghi mua pin hay thuê pin, hạn sạc miễn phí, biển số, odo.${place} Hỗ trợ trả góp, sang tên.`;
 
   return {
-    title: 'Xe VinFast cũ TP.HCM: rõ pin, odo chuẩn | Lướt Auto',
+    // absolute: tiêu đề đã có "| Lướt Auto", không gắn thêm "| GCM"
+    title: { absolute: 'Xe VinFast cũ TP.HCM: rõ pin, odo chuẩn | Lướt Auto' },
     description,
     keywords: [
       'xe vinfast cũ tphcm',
@@ -201,7 +146,10 @@ const WHY = [
 ];
 
 function LocalContent({ cars }: { cars: UsedCarListing[] }) {
-  const rows = modelRows(cars);
+  const rows = stockRows(cars, (c) => c.model.trim());
+  const modelLinks = USED_CAR_MODEL_PAGES
+    .map((p) => ({ page: p, list: carsOfModel(cars, p.model) }))
+    .filter((m) => m.list.length >= MODEL_MIN_CARS_TO_INDEX);
   const { month, day } = todayLabels();
   const guides = GUIDE_SLUGS
     .map((slug) => BLOG_POSTS.find((p) => p.slug === slug))
@@ -232,8 +180,8 @@ function LocalContent({ cars }: { cars: UsedCarListing[] }) {
                 </thead>
                 <tbody className="tabular text-ink">
                   {rows.map((r) => (
-                    <tr key={r.model} className="border-t border-line">
-                      <td className="px-4 py-3 font-medium text-navy">VinFast {r.model} cũ</td>
+                    <tr key={r.label} className="border-t border-line">
+                      <td className="px-4 py-3 font-medium text-navy">VinFast {r.label} cũ</td>
                       <td className="px-4 py-3">{r.count}</td>
                       <td className="px-4 py-3">{r.years}</td>
                       <td className="px-4 py-3">{r.battery}</td>
@@ -247,6 +195,27 @@ function LocalContent({ cars }: { cars: UsedCarListing[] }) {
             <p className="mt-3 text-[0.8125rem] text-ink-mute">
               Cập nhật ngày {day}. Giá bán ghi trên tin, chưa gồm lệ phí trước bạ và phí sang tên. Xe bán rồi được gỡ khỏi bảng.
             </p>
+          </div>
+        </section>
+      )}
+
+      {modelLinks.length > 0 && (
+        <section className="gcm-section pt-0">
+          <div className="gcm-container">
+            <h2 className="gcm-h2 mb-6">Xem xe VinFast cũ theo dòng xe</h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {modelLinks.map(({ page, list }) => (
+                <li key={page.slug}>
+                  <Link href={`${PATH}/${page.slug}`} className="gcm-card gcm-card-hover flex items-center justify-between gap-4 p-5">
+                    <span>
+                      <span className="block text-base font-semibold text-navy">VinFast {page.label} cũ TP.HCM</span>
+                      <span className="mt-1 block text-sm text-ink-soft">{list.length} xe, {priceRange(list)}</span>
+                    </span>
+                    <ArrowRight size={18} className="shrink-0 text-ocean" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

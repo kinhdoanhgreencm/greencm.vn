@@ -16,6 +16,7 @@ interface XeVinfastCuClientProps {
   listTitle?: string;
   localSection?: ReactNode;
   faqTitle?: string;
+  hideModelFilter?: boolean;
 }
 
 export default function XeVinfastCuClient({ cars, faq, ...rest }: XeVinfastCuClientProps) {

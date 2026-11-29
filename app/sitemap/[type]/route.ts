@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { BLOG_POSTS } from '../../../constants'; // Check lại đường dẫn import này nhé
 import { newsPageCount } from '../../../lib/news';
 import { TMT_PRODUCTS } from '../../../lib/tmtProducts';
-import { getAllUsedCarSlugsForSitemap } from '../../../lib/usedCars';
+import { getAllUsedCarSlugsForSitemap, getAvailableUsedCars } from '../../../lib/usedCars';
+import { USED_CAR_MODEL_PAGES, MODEL_MIN_CARS_TO_INDEX, carsOfModel } from '../../../lib/usedCarModels';
 
 // Hàm Clean URL để tránh lỗi XML (quan trọng)
 function escapeXml(unsafe: string) {
@@ -111,6 +112,21 @@ export async function GET(
 
   // --- LOGIC 3: USED CAR LISTINGS ---
   if (typeKey === 'listings') {
+    // Trang dòng xe: chỉ đưa vào khi đủ xe để được lập chỉ mục (cùng quy tắc noindex của trang)
+    const available = await getAvailableUsedCars();
+    USED_CAR_MODEL_PAGES.forEach((page) => {
+      const list = carsOfModel(available, page.model);
+      if (list.length < MODEL_MIN_CARS_TO_INDEX) return;
+      const lastmod = list.map((c) => c.updatedAt).sort().pop() || now;
+      urls += `
+      <url>
+        <loc>${escapeXml(`${baseUrl}/xe-vinfast-cu/${page.slug}`)}</loc>
+        <lastmod>${lastmod}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.85</priority>
+      </url>`;
+    });
+
     const cars = await getAllUsedCarSlugsForSitemap();
     cars.forEach((car) => {
       urls += `

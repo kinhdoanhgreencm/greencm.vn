@@ -5,6 +5,7 @@ import XeChiTietClient from './XeChiTietClient';
 import { BreadcrumbSchema, CarSchema } from '../../../../components/SchemaMarkup';
 import { getUsedCarBySlug, getSimilarUsedCars, isStaleSold, getAllUsedCarSlugsForSitemap } from '../../../../lib/usedCars';
 import { usedCarSeoTitle, usedCarSeoDescription } from '../../../../lib/usedCarLabels';
+import { modelPageOf } from '../../../../lib/usedCarModels';
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greencm.vn';
 
@@ -78,6 +79,8 @@ export default async function XeChiTietPage({ params }: PageProps) {
   const similarCars = car.status === 'sold' ? await getSimilarUsedCars(car.model, car.slug) : [];
   const carTitle = buildCarTitle(car);
   const url = `${baseUrl}/xe-vinfast-cu/xe/${slug}`;
+  const modelPage = modelPageOf(car.model);
+  const modelLink = modelPage ? { href: `/xe-vinfast-cu/${modelPage.slug}`, label: modelPage.label } : undefined;
 
   return (
     <>
@@ -85,6 +88,7 @@ export default async function XeChiTietPage({ params }: PageProps) {
         items={[
           { name: 'Trang chủ', url: '/' },
           { name: 'Xe VinFast cũ', url: '/xe-vinfast-cu' },
+          ...(modelLink ? [{ name: `VinFast ${modelLink.label} cũ`, url: modelLink.href }] : []),
           { name: carTitle, url: `/xe-vinfast-cu/xe/${slug}` },
         ]}
       />
@@ -100,7 +104,7 @@ export default async function XeChiTietPage({ params }: PageProps) {
         price={car.price}
         availability={car.status === 'sold' ? 'OutOfStock' : 'InStock'}
       />
-      <XeChiTietClient car={car} similarCars={similarCars} />
+      <XeChiTietClient car={car} similarCars={similarCars} modelPage={modelLink} />
     </>
   );
 }

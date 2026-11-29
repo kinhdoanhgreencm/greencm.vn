@@ -11,12 +11,14 @@ import UsedCarShowcase from './UsedCarShowcase';
 interface UsedCarDetailViewProps {
   car: UsedCarListing;
   similarCars: UsedCarListing[];
+  /** Trang dòng xe tương ứng, ví dụ { href: '/xe-vinfast-cu/vf3', label: 'VF3' } */
+  modelPage?: { href: string; label: string };
 }
 
 const ZALO_URL = 'https://zalo.me/0916513720';
 const FALLBACK_IMAGE = '/images/home/dau-noi.webp';
 
-const UsedCarDetailView: React.FC<UsedCarDetailViewProps> = ({ car, similarCars }) => {
+const UsedCarDetailView: React.FC<UsedCarDetailViewProps> = ({ car, similarCars, modelPage }) => {
   const plate = plateAreaLabel(car);
   const equipment = car.equipment ?? [];
 
@@ -79,6 +81,12 @@ const UsedCarDetailView: React.FC<UsedCarDetailViewProps> = ({ car, similarCars 
               </ul>
               <p className="mt-3 text-ink-soft">Hỗ trợ trả góp ngân hàng, lái thử xe.</p>
             </div>
+
+            {modelPage && (
+              <Link href={modelPage.href} className="gcm-link mt-8">
+                Xem tất cả VinFast {modelPage.label} cũ đang bán tại TP.HCM <ArrowUpRight size={16} />
+              </Link>
+            )}
 
             {car.videoUrl && (
               <a href={car.videoUrl} target="_blank" rel="noopener noreferrer" className="gcm-link mt-8">

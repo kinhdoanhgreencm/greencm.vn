@@ -8,16 +8,16 @@ import DangBanForm from './DangBanForm';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greencm.vn';
 
 export const metadata: Metadata = {
-  title: 'Bán xe VinFast cũ: đăng tin miễn phí tại Cần Thơ, miền Tây',
+  title: { absolute: 'Bán, ký gửi xe VinFast cũ tại TP.HCM: đăng tin miễn phí | Lướt Auto' },
   description:
-    'Đăng bán xe VinFast cũ miễn phí trên greencm.vn: VF3, VF5, VF6, VF8, VF e34, Fadil, Lux. GCM gọi xác minh, đăng tin kèm tình trạng pin và tìm người mua cho anh/chị.',
+    'Ký gửi xe VinFast cũ ở TP.HCM: VF3, VF5, VF6, VF8, VF e34, Minio Green. Đăng tin miễn phí, Lướt Auto gọi xác minh, đăng kèm tình trạng pin, chỉ thu phí môi giới khi bán được.',
   alternates: { canonical: `${baseUrl}/xe-vinfast-cu/dang-ban` },
   openGraph: {
     ...OG_BASE,
-    title: 'Bán xe VinFast cũ: đăng tin miễn phí cùng GCM',
+    title: 'Bán, ký gửi xe VinFast cũ tại TP.HCM | Lướt Auto',
     description: 'Gửi thông tin và ảnh xe, GCM gọi xác minh rồi đăng tin. Phí môi giới chỉ tính khi bán được xe.',
     url: `${baseUrl}/xe-vinfast-cu/dang-ban`,
-    images: [{ url: '/images/xe/vf6.webp', width: 1024, height: 572, alt: 'Đăng bán xe VinFast cũ tại GCM' }],
+    images: [{ url: '/images/xe/vf6.webp', width: 1024, height: 572, alt: 'Ký gửi bán xe VinFast cũ tại TP.HCM, Lướt Auto' }],
   },
 };
 
@@ -46,6 +46,10 @@ const faq = [
     a: 'Không. Tin đăng chỉ hiện số của GCM. Số của anh/chị chỉ nhân viên GCM xem để gọi xác minh.',
   },
   {
+    q: 'Xe tôi đang ở TP.HCM, có cần mang xe đi đâu không?',
+    a: 'Không. Anh/chị ghi phường xe đang đậu trong form. Người mua hẹn xem xe tại chỗ qua Lướt Auto, anh/chị không phải đưa xe đi gửi.',
+  },
+  {
     q: 'GCM nhận những dòng xe nào?',
     a: 'Chỉ xe VinFast: VF3, VF5, VF6, VF7, VF8, VF9, VF e34, Limo Green, Herio Green, Nerio Green, Minio Green, Fadil, Lux A2.0, Lux SA2.0, President.',
   },
@@ -68,13 +72,13 @@ export default function DangBanXePage() {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
             mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-          }),
+          }).replace(/</g, '\\u003c'),
         }}
       />
 
       <PageHero
         eyebrow="Bán xe VinFast cũ"
-        title="Đăng bán xe VinFast cũ miễn phí"
+        title="Bán, ký gửi xe VinFast cũ tại TP.HCM"
         summary="Gửi thông tin và ảnh xe, GCM gọi xác minh rồi đăng tin trên greencm.vn. Người mua liên hệ GCM, anh/chị không bị làm phiền. Bán được xe mới tính phí môi giới."
         crumbs={[
           { href: '/xe-vinfast-cu', label: 'Xe VinFast cũ' },

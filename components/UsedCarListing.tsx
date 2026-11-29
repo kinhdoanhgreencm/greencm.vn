@@ -35,6 +35,8 @@ interface UsedCarListingProps {
   localSection?: React.ReactNode;
   /** Tiêu đề khối hỏi đáp */
   faqTitle?: string;
+  /** Ẩn ô lọc dòng xe (trang riêng một dòng xe) */
+  hideModelFilter?: boolean;
 }
 
 const DEFAULT_HERO: UsedCarHero = {
@@ -186,6 +188,7 @@ function FindCarBlock() {
 const UsedCarListing: React.FC<UsedCarListingProps> = ({
   cars: allCars, faq = [], basePath = '/xe-vinfast-cu', hero = DEFAULT_HERO,
   listTitle = 'Xe đang bán', localSection, faqTitle = 'Câu hỏi thường gặp khi mua xe điện cũ',
+  hideModelFilter = false,
 }) => {
   const [sort, setSort] = useState('moi');
   const [current, setCurrent] = useState(EMPTY_FILTERS);
@@ -285,9 +288,11 @@ const UsedCarListing: React.FC<UsedCarListingProps> = ({
           </div>
 
           {/* Bộ lọc: một hàng gọn */}
-          <div className="mb-6 grid grid-cols-2 gap-2 border-y border-line py-3 md:grid-cols-[repeat(4,minmax(0,1fr))_auto] md:items-center">
-            <FilterSelect label="Dòng xe" value={current.model} onChange={(v) => setFilter('model', v)}
-              options={[{ value: '', label: 'Tất cả dòng xe' }, ...MODEL_OPTIONS.map((m) => ({ value: m, label: `VinFast ${m}` }))]} />
+          <div className={`mb-6 grid grid-cols-2 gap-2 border-y border-line py-3 md:items-center ${hideModelFilter ? 'md:grid-cols-[repeat(3,minmax(0,1fr))_auto]' : 'md:grid-cols-[repeat(4,minmax(0,1fr))_auto]'}`}>
+            {!hideModelFilter && (
+              <FilterSelect label="Dòng xe" value={current.model} onChange={(v) => setFilter('model', v)}
+                options={[{ value: '', label: 'Tất cả dòng xe' }, ...MODEL_OPTIONS.map((m) => ({ value: m, label: `VinFast ${m}` }))]} />
+            )}
             <FilterSelect label="Khoảng giá" value={current.priceBand} onChange={(v) => setFilter('priceBand', v)} options={PRICE_BAND_OPTIONS} />
             <FilterSelect label="Pin" value={current.batteryOwnership} onChange={(v) => setFilter('batteryOwnership', v)}
               options={[{ value: '', label: 'Loại pin' }, { value: 'purchased', label: 'Mua pin' }, { value: 'leased', label: 'Thuê pin' }]} />
