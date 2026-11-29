@@ -211,6 +211,7 @@ const UsedCarShowcase: React.FC<Props> = ({ car }) => {
                               alt=""
                               fill
                               sizes="180px"
+                              loading="eager"
                               className="object-contain"
                             />
                           </span>
