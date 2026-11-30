@@ -115,7 +115,7 @@ function buildFaq(page: UsedCarModelPage, cars: UsedCarListing[]): FaqItem[] {
   faq.push(
     {
       question: `Mua ${name} cũ cần kiểm tra gì về pin?`,
-      answer: 'Xem tình trạng pin (SOH) trên xe hoặc tại xưởng dịch vụ VinFast, hỏi thời hạn bảo hành pin còn lại, và với xe thuê pin thì xem hợp đồng thuê. Lướt Auto tra các mục này trước khi bạn đặt cọc.',
+      answer: 'Xem tình trạng pin (SOH) trên xe hoặc tại xưởng dịch vụ VinFast, và với xe thuê pin thì xem hợp đồng thuê. Lướt Auto tra các mục này trước khi bạn đặt cọc.',
     },
     {
       question: `Mua ${name} cũ trả góp được không?`,

@@ -88,7 +88,7 @@ function buildFaq(cars: UsedCarListing[]): FaqItem[] {
     },
     {
       question: 'Mua xe điện VinFast cũ có còn bảo hành pin không?',
-      answer: 'Tuỳ từng xe. Lướt Auto tra thời hạn bảo hành còn lại của xe và pin với xưởng dịch vụ VinFast rồi báo bạn trước khi đặt cọc.',
+      answer: 'Có. Xe và pin được bảo hành theo chính sách của hãng. Bạn nhắn Zalo hoặc gọi 0916 513 720 để hẹn xem xe.',
     },
     {
       question: 'Lướt Auto kiểm định chất lượng xe cũ như thế nào?',
