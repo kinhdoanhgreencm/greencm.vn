@@ -1674,7 +1674,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 'tra-cuu-bao-hanh-pin-vinfast-xe-cu',
     title: 'Cách tra cứu bảo hành pin VinFast còn lại khi mua xe cũ',
     seoTitle: 'Tra cứu bảo hành pin VinFast còn lại khi mua xe cũ',
-    excerpt: 'Cách kiểm tra thời hạn bảo hành pin VinFast còn lại trước khi mua xe cũ, và bảo hành có theo xe sang chủ mới hay không.',
+    excerpt: 'Cách kiểm tra thời hạn bảo hành pin VinFast còn lại trước khi mua xe cũ: xem giấy tờ nào, tra ở đâu, hỏi ai.',
     image: '/images/xe/vf9.webp',
     category: 'xe-vinfast-cu',
     categoryLabel: 'Xe VinFast Cũ',
@@ -1686,23 +1686,21 @@ export const BLOG_POSTS: BlogPost[] = [
     parentCategory: 'news',
     content: `<p class="mb-4">Bên cạnh chỉ số SOH, người mua xe VinFast cũ nên kiểm tra thời hạn bảo hành pin còn lại. Nếu pin gặp lỗi kỹ thuật về sau, bảo hành là thứ giúp bạn khỏi phải tự trả tiền sửa.</p>
 
-<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Bảo hành pin có chuyển sang chủ mới không?</h2>
-<p class="mb-4">Có. Bảo hành pin của VinFast gắn với xe (theo số VIN), không gắn với người mua đầu tiên. Mua xe cũ, chủ mới vẫn được hưởng phần bảo hành còn lại tính theo đời xe và số năm, số km xe đã chạy.</p>
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Xe VinFast cũ có còn bảo hành pin không?</h2>
+<p class="mb-4">Có. Xe và pin được bảo hành theo chính sách của hãng. Thời hạn còn lại tính theo đời xe, số năm và số km xe đã chạy.</p>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Kiểm tra thời hạn bảo hành còn lại ở đâu?</h2>
 <ul class="list-disc list-inside mb-4 space-y-2">
   <li>Đề nghị người bán đưa phiếu bảo hành gốc hoặc lịch sử bảo dưỡng tại đại lý chính hãng.</li>
   <li>Gọi hoặc đến đại lý, xưởng dịch vụ VinFast gần nhất để tra theo số VIN của xe.</li>
-  <li>Nếu mua xe tại GCM, nhờ GCM tra cứu và xác nhận bằng văn bản trước khi đặt cọc.</li>
+  <li>Nếu mua xe tại Lướt Auto, bạn hỏi thời hạn bảo hành của xe khi liên hệ xem xe.</li>
 </ul>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Đừng tin lời nói miệng</h2>
 <p class="mb-4">Thời hạn bảo hành quyết định bạn phải để dành bao nhiêu tiền dự phòng trong mấy năm đầu. Xe còn 5 năm bảo hành và xe còn 1 năm là hai chuyện rất khác nhau. Hãy lấy xác nhận chính thức từ hãng hoặc đại lý thay cho lời người bán.</p>
 
-<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">GCM tra cứu sẵn cho xe đang bán</h2>
-<p class="mb-4">Xe kiểm định và đăng bán tại GCM đã được xác minh bảo hành pin còn lại, thông tin ghi trên trang chi tiết xe. Khách không phải tự đi tra.</p>
-
-<p class="mb-4">Xem <a href="/xe-vinfast-cu" class="text-gcm-green font-semibold underline">xe VinFast cũ đang có tại GCM</a>; trang của mỗi xe đều ghi bảo hành pin còn lại.</p>
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Xem xe đang bán</h2>
+<p class="mb-4">Xem <a href="/xe-vinfast-cu" class="text-gcm-green font-semibold underline">xe VinFast cũ đang bán tại Lướt Auto</a>. Bạn nhắn Zalo hoặc gọi 0916 513 720 để hỏi bảo hành của từng xe và hẹn xem xe.</p>
 <!-- doc-tiep -->
 <div class="bg-gray-50 p-5 my-6">
   <p><strong>Cùng chủ đề</strong></p>
@@ -1781,7 +1779,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <ul class="list-disc list-inside mb-4 space-y-2">
   <li><strong>Chi phí vận hành thấp</strong> nên nhiều người tìm mua xe điện cũ, giá vì thế ít bị kéo xuống.</li>
   <li><strong>Miễn 100% lệ phí trước bạ</strong> cho xe điện mua mới (đến hết 28/02/2027) giữ giá xe mới ổn định, và giá xe cũ cũng ít dao động hơn thị trường xe xăng.</li>
-  <li><strong>Bảo hành pin dài hạn chuyển sang chủ mới</strong>, nên người mua xe cũ yên tâm hơn và xe cũ vẫn có người hỏi mua.</li>
+  <li><strong>Bảo hành pin dài hạn theo chính sách của hãng</strong>, nên người mua xe cũ yên tâm hơn và xe cũ vẫn có người hỏi mua.</li>
 </ul>
 
 <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Xe có mất giá đều qua từng năm không?</h2>
