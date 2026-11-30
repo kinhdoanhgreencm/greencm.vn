@@ -35,13 +35,19 @@ export const usedCarPlace = (c: UsedCarListing) =>
 
 /**
  * Tiêu đề trang xe cho Google: có màu, odo, khu vực để các xe cùng dòng cùng đời
- * không trùng tiêu đề. Vd "VinFast VF3 2025 cũ màu trắng, 23.000 km, TP.HCM | Lướt Auto"
+ * không trùng tiêu đề. Pin đứng ngay sau tên xe vì đây là thứ người mua lọc đầu tiên,
+ * và phần đuôi có bị Google cắt thì vẫn còn. Xe chưa ghi pin thì bỏ qua.
+ * Vd "VinFast VF3 2025 cũ mua pin, màu trắng, 23.000 km, TP.HCM | Lướt Auto"
  */
 export function usedCarSeoTitle(c: UsedCarListing): string {
   const name = `${c.brand} ${c.model}${c.trim ? ` ${c.trim}` : ''} ${c.modelYear} cũ`;
-  const color = c.color ? ` màu ${c.color.toLowerCase()}` : '';
+  const battery = batteryLabel(c);
+  const color = c.color ? `màu ${c.color.toLowerCase()}` : null;
   const sold = c.status === 'sold' ? '(Đã bán) ' : '';
-  return `${sold}${name}${color}, ${km(c.odoKm)}, ${c.region} | Lướt Auto`;
+  const head = battery ? `${name} ${battery.toLowerCase()}` : name;
+  // Không có pin thì giữ dạng cũ "… cũ màu trắng, …"
+  const lead = battery ? [head, color].filter(Boolean).join(', ') : [head, color].filter(Boolean).join(' ');
+  return `${sold}${lead}, ${km(c.odoKm)}, ${c.region} | Lướt Auto`;
 }
 
 /** Mô tả cho Google, khoảng 150-160 ký tự, đủ những thứ người mua so: pin, biển, free sạc, giá, chỗ xem xe. */

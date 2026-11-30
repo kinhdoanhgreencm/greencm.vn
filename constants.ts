@@ -2,6 +2,7 @@
 import { NavItem, ServiceCard, CarModel, AccessoryProduct, FaqItem, NewCar, BlogPost, JobOpening } from './types';
 import { V_GREEN_POSTS } from './lib/postsVGreen';
 import { XE_MOI_POSTS } from './lib/postsXeMoi';
+import { XE_CU_POSTS } from './lib/postsXeCu';
 import { Droplets, Wind, Sparkles, Wrench } from 'lucide-react';
 
 // Mã số thuế Công ty Cổ phần Green CM — dùng chung cho Footer và schema AutoDealer
@@ -398,6 +399,7 @@ export const BLOG_POSTS: BlogPost[] = [
   // Cụm bài V-Green (lib/postsVGreen.ts)
   ...V_GREEN_POSTS,
   ...XE_MOI_POSTS,
+  ...XE_CU_POSTS,
   {
     id: 'nhuong-quyen-tram-sac-xe-dien-la-gi',
     title: 'Nhượng quyền trạm sạc xe điện là gì? Cách mô hình này vận hành tại Việt Nam',

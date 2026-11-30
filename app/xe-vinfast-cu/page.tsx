@@ -116,6 +116,7 @@ function buildFaq(cars: UsedCarListing[]): FaqItem[] {
 /* ---------- Nội dung riêng sau danh sách xe ---------- */
 
 const GUIDE_SLUGS = [
+  'gia-xe-vinfast-cu-tphcm',
   'pin-mua-va-pin-thue-chenh-gia-bao-nhieu',
   'cach-kiem-tra-soh-pin-xe-vinfast-cu',
   'xe-vinfast-cu-con-hop-dong-thue-pin',
