@@ -32,6 +32,7 @@ export const USED_CAR_MODEL_PAGES: UsedCarModelPage[] = [
     image: '/images/xe/vf3.webp',
     pitch: 'Xe điện cỡ nhỏ 4 chỗ, dễ đậu trong hẻm và chung cư, hợp đi lại trong thành phố.',
     guideSlugs: [
+      'vf3-cu-mua-pin-hay-thue-pin',
       'pin-mua-va-pin-thue-chenh-gia-bao-nhieu',
       'xe-vinfast-cu-con-hop-dong-thue-pin',
       'cach-kiem-tra-soh-pin-xe-vinfast-cu',
