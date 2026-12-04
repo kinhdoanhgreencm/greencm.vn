@@ -1931,58 +1931,6 @@ export const BLOG_POSTS: BlogPost[] = [
 </div>`
   },
   {
-    id: 'thu-tuc-sang-ten-xe-o-to-dien-cu',
-    title: 'Thủ tục sang tên xe ô tô điện cũ 2026: đầy đủ từng bước',
-    seoTitle: 'Thủ tục sang tên xe ô tô điện cũ 2026',
-    excerpt: 'Thủ tục sang tên xe ô tô điện cũ năm 2026: hồ sơ cần chuẩn bị và các bước tại cơ quan đăng ký.',
-    image: '/images/xe/vf6.webp',
-    category: 'xe-vinfast-cu',
-    categoryLabel: 'Xe VinFast Cũ',
-    date: '19/07/2026',
-    author: 'Green CM',
-    isFeatured: true,
-    views: 0,
-    slug: 'thu-tuc-sang-ten-xe-o-to-dien-cu',
-    tags: ['sang tên xe điện cũ', 'thủ tục sang tên ô tô', 'xe VinFast cũ'],
-    parentCategory: 'news',
-    content: `<p class="mb-4">Sang tên xe ô tô điện cũ đi theo quy trình chung của ô tô. Khác biệt nằm ở pin và chính sách ưu đãi riêng cho xe điện. Bài này đi qua từng bước.</p>
-
-<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Hồ sơ cần chuẩn bị</h2>
-<ul class="list-disc list-inside mb-4 space-y-2">
-  <li>Giấy chứng nhận đăng ký xe (bản gốc)</li>
-  <li>Hợp đồng mua bán xe có công chứng/chứng thực</li>
-  <li>Giấy tờ tùy thân của bên mua và bên bán</li>
-  <li>Giấy xác nhận tình trạng pin (mua đứt hay còn hợp đồng thuê; riêng xe điện cần giấy này)</li>
-  <li>Biên lai nộp lệ phí trước bạ</li>
-</ul>
-
-<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Các bước thực hiện</h2>
-<ol class="list-decimal list-inside mb-6 space-y-3 font-semibold">
-  <li><span class="font-normal">Hai bên ký hợp đồng mua bán, công chứng hoặc chứng thực theo quy định.</span></li>
-  <li><span class="font-normal">Nộp hồ sơ khai lệ phí trước bạ tại cơ quan thuế (có thể khai điện tử nếu đủ điều kiện định danh mức 2).</span></li>
-  <li><span class="font-normal">Nộp lệ phí trước bạ theo mức áp dụng cho xe cũ (xem chi tiết tại bài viết riêng về lệ phí trước bạ).</span></li>
-  <li><span class="font-normal">Nộp hồ sơ đăng ký sang tên tại cơ quan công an nơi cư trú của bên mua.</span></li>
-  <li><span class="font-normal">Nhận giấy chứng nhận đăng ký xe mới đứng tên chủ mới.</span></li>
-</ol>
-
-<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Riêng xe điện: xử lý tình trạng pin trước khi sang tên</h2>
-<p class="mb-4">Xe còn hợp đồng thuê pin thì phải làm xong thủ tục chuyển giao hoặc thanh lý hợp đồng với đơn vị cho thuê pin, trước hoặc cùng lúc với việc sang tên, để về sau khỏi tranh chấp. Chi tiết có trong <a href="/tin-tuc/xe-vinfast-cu-con-hop-dong-thue-pin" class="text-gcm-green font-semibold underline">bài viết về xe còn hợp đồng thuê pin</a>.</p>
-
-<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Thời gian hoàn tất</h2>
-<p class="mb-4">Hồ sơ đủ thì sang tên thường xong trong 3-5 ngày làm việc. Khách mua xe tại GCM được GCM làm trọn thủ tục sang tên, gồm rút hồ sơ gốc và đăng ký biển mới.</p>
-
-<p class="mb-4">Xem thêm: <a href="/tin-tuc/le-phi-truoc-ba-xe-dien-cu-2-phan-tram" class="text-gcm-green font-semibold underline">Lệ phí trước bạ xe điện cũ tính thế nào</a> và <a href="/tin-tuc/vneid-muc-2-giam-50-phan-tram-le-phi-truoc-ba" class="text-gcm-green font-semibold underline">cách giảm 50% lệ phí trước bạ bằng VNeID</a>.</p>
-<!-- doc-tiep -->
-<div class="bg-gray-50 p-5 my-6">
-  <p><strong>Cùng chủ đề</strong></p>
-  <ul class="list-disc list-inside">
-    <li><a href="/tin-tuc/le-phi-truoc-ba-xe-dien-cu-2-phan-tram">Lệ phí trước bạ xe điện cũ: 2% giá trị còn lại tính thế nào?</a></li>
-    <li><a href="/tin-tuc/vneid-muc-2-giam-50-phan-tram-le-phi-truoc-ba">Dùng VNeID mức 2 giảm 50% lệ phí trước bạ khi mua xe cũ: hướng dẫn</a></li>
-  </ul>
-  <p>Xe đang bán tại GCM có ở trang <a href="/xe-vinfast-cu">xe VinFast cũ</a>.</p>
-</div>`
-  },
-  {
     id: 'le-phi-truoc-ba-xe-dien-cu-2-phan-tram',
     title: 'Lệ phí trước bạ xe điện cũ: 2% giá trị còn lại tính thế nào?',
     seoTitle: 'Lệ phí trước bạ xe điện cũ: 2% tính thế nào?',

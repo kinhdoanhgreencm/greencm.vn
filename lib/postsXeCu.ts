@@ -322,4 +322,178 @@ export const XE_CU_POSTS: BlogPost[] = [
 
 <p class="mb-4"><em>Thông tin cập nhật đến ngày 02/12/2026. Chính sách pin có thể thay đổi theo thông báo của VinFast.</em></p>`,
   },
+  {
+    id: 'thu-tuc-sang-ten-xe-o-to-dien-cu',
+    slug: 'thu-tuc-sang-ten-xe-o-to-dien-cu',
+    title: "Thủ tục sang tên xe ô tô điện cũ 2026: hồ sơ, chi phí",
+    excerpt: "Thủ tục sang tên xe ô tô điện cũ 2026: 4 bước, hồ sơ, nơi làm ở TP.HCM, lệ phí trước bạ 2% (không còn 0%), mức phạt và việc chuyển hợp đồng thuê pin VinFast.",
+    image: '/images/xe/vf6.webp',
+    category: 'xe-vinfast-cu',
+    categoryLabel: 'Xe VinFast Cũ',
+    date: '05/12/2026',
+    author: 'Lướt Auto',
+    views: 0,
+    parentCategory: 'news',
+    tags: ["sang tên xe điện cũ", "thủ tục sang tên ô tô", "sang tên xe VinFast cũ", "chi phí sang tên xe ô tô điện", "Lướt Auto"],
+    content: `<p class="mb-4">Thủ tục sang tên xe ô tô điện cũ năm 2026 gồm hai bước: người bán làm thủ tục thu hồi đăng ký và biển số trong 30 ngày, rồi người mua đăng ký sang tên ở công an phường, xã nơi mình cư trú. Khoản tiền lớn nhất là lệ phí trước bạ 2% giá trị còn lại của xe. Mức 0% dành cho ô tô điện chỉ áp dụng ở lần đăng ký đầu tiên, xe cũ không được hưởng.</p>
+
+<p class="mb-4">Nhiều bài hướng dẫn trên mạng vẫn dẫn quy định cũ: rút hồ sơ gốc, đến Đội CSGT, phạt 2 đến 4 triệu, lệ phí biển 20 triệu. Bài này viết theo Thông tư 79/2024/TT-BCA và các lần sửa đến năm 2026, kèm những việc riêng của xe VinFast như hợp đồng thuê pin.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Sang tên xe ô tô điện cũ gồm những bước nào?</h2>
+
+<p class="mb-4">Có bốn bước, làm theo đúng thứ tự dưới đây. Người bán làm bước 2, người mua làm bước 3 và 4. Từ năm 2025, biển số đi theo chủ xe chứ không đi theo xe, nên người bán giữ lại giấy đăng ký và biển số, không giao cho người mua.</p>
+
+<p class="mb-4">1. <strong>Hai bên ký giấy tờ mua bán.</strong> Gồm hợp đồng mua bán xe và chứng từ thanh toán. Nên công chứng hoặc chứng thực hợp đồng để có căn cứ khi phát sinh tranh chấp.</p>
+
+<p class="mb-4">2. <strong>Người bán làm thủ tục thu hồi.</strong> Kê khai trên Cổng dịch vụ công trong 30 ngày kể từ ngày làm giấy tờ mua bán, nộp lại giấy đăng ký và biển số, nhận 2 bản chứng nhận thu hồi. Một bản giao cho người mua.</p>
+
+<p class="mb-4">3. <strong>Người mua nộp lệ phí trước bạ.</strong> Khai với cơ quan thuế, nộp 2% giá trị còn lại của xe.</p>
+
+<p class="mb-4">4. <strong>Người mua đăng ký sang tên.</strong> Kê khai, đưa xe đến công an phường, xã để kiểm tra, nhận chứng nhận đăng ký và biển số mới.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Hồ sơ sang tên xe ô tô điện cũ cần những gì?</h2>
+
+<p class="mb-4">Hồ sơ chia làm hai bộ theo hai bước thu hồi và đăng ký, theo Điều 16 Thông tư 79/2024/TT-BCA. Bộ của người bán nộp trước, bộ của người mua dùng kết quả của bộ thứ nhất.</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full border-collapse border border-gray-300">
+    <thead class="bg-gray-100">
+      <tr><th class="border border-gray-300 px-4 py-3">Bộ hồ sơ</th><th class="border border-gray-300 px-4 py-3">Ai làm</th><th class="border border-gray-300 px-4 py-3">Giấy tờ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="border border-gray-300 px-4 py-3">Thu hồi đăng ký, biển số</td><td class="border border-gray-300 px-4 py-3">Người bán</td><td class="border border-gray-300 px-4 py-3">Giấy khai thu hồi (mẫu ĐKX11), giấy tờ của chủ xe, bản chà số máy và số khung, bản sao giấy tờ mua bán, giấy đăng ký xe và biển số</td></tr>
+      <tr><td class="border border-gray-300 px-4 py-3">Đăng ký sang tên</td><td class="border border-gray-300 px-4 py-3">Người mua</td><td class="border border-gray-300 px-4 py-3">Giấy khai đăng ký xe, giấy tờ của người mua, giấy tờ mua bán, chứng từ nộp lệ phí trước bạ, chứng nhận thu hồi</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="mb-4">Hai điểm mới năm 2026 giúp giấy tờ nhẹ hơn:</p>
+
+<ul class="list-disc list-inside mb-4 space-y-2">
+  <li>Thông tư 62/2026/TT-BCA (hiệu lực 18/05/2026): làm thu hồi trực tuyến thì không phải nộp bản chà số máy, số khung ở nơi đã số hoá dữ liệu. Người mua được chọn nhận giấy đăng ký bản giấy hoặc bản điện tử trên VNeID.</li>
+  <li>Thông tư 37/2026/TT-BCA (hiệu lực 08/06/2026): nếu tình trạng hôn nhân của chủ xe đã có trên Cơ sở dữ liệu quốc gia về dân cư, dữ liệu chuyển nhượng xe trên Cổng dịch vụ công có giá trị như giấy tờ bản giấy.</li>
+</ul>
+
+<p class="mb-4">Với xe đã có vợ hoặc chồng cùng đứng tên tài sản, nên để cả hai cùng ký giấy mua bán. Đây là chỗ hồ sơ hay bị trả lại.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Sang tên xe ô tô TP.HCM làm ở đâu?</h2>
+
+<p class="mb-4">Người mua là cá nhân cư trú tại TP.HCM nộp hồ sơ ở công an phường, xã nơi mình cư trú. Thông tư 79/2024/TT-BCA (khoản 4 Điều 4) giao công an cấp xã đăng ký ô tô cho cá nhân trong tỉnh. Phòng CSGT Công an TP.HCM vẫn có thẩm quyền đăng ký.</p>
+
+<p class="mb-4">Bước thu hồi của người bán làm được trực tuyến toàn trình trên Cổng dịch vụ công. Bước đăng ký của người mua chỉ làm trực tuyến một phần, vì vẫn phải đưa xe đến cho cán bộ kiểm tra số máy, số khung.</p>
+
+<p class="mb-4">Người mua ở tỉnh khác vẫn làm theo đúng bốn bước trên. Không còn cảnh rút hồ sơ gốc mang về tỉnh như trước năm 2025: người bán thu hồi ở nơi cũ, người mua đăng ký ở nơi mình cư trú.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Sang tên mất bao lâu?</h2>
+
+<p class="mb-4">Theo Điều 7 Thông tư 79/2024/TT-BCA, thu hồi trực tuyến toàn trình xong trong tối đa 8 giờ làm việc. Thu hồi trực tiếp hoặc trực tuyến một phần mất 2 ngày làm việc. Cấp giấy đăng ký khi đổi chủ mất 2 ngày làm việc, cấp biển số tối đa 7 ngày làm việc.</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full border-collapse border border-gray-300">
+    <thead class="bg-gray-100">
+      <tr><th class="border border-gray-300 px-4 py-3">Việc</th><th class="border border-gray-300 px-4 py-3">Thời hạn giải quyết</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="border border-gray-300 px-4 py-3">Thu hồi trực tuyến toàn trình</td><td class="border border-gray-300 px-4 py-3">Tối đa 8 giờ làm việc</td></tr>
+      <tr><td class="border border-gray-300 px-4 py-3">Thu hồi trực tiếp hoặc trực tuyến một phần</td><td class="border border-gray-300 px-4 py-3">2 ngày làm việc</td></tr>
+      <tr><td class="border border-gray-300 px-4 py-3">Cấp chứng nhận đăng ký khi đổi chủ</td><td class="border border-gray-300 px-4 py-3">2 ngày làm việc</td></tr>
+      <tr><td class="border border-gray-300 px-4 py-3">Cấp biển số</td><td class="border border-gray-300 px-4 py-3">Tối đa 7 ngày làm việc</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="mb-4">Đây là thời hạn tính từ khi hồ sơ hợp lệ. Thời gian thực tế còn tùy ngày hai bên hẹn ký giấy tờ và ngày người mua nộp xong lệ phí trước bạ.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Chi phí sang tên xe ô tô điện cũ gồm những khoản nào?</h2>
+
+<p class="mb-4">Chi phí gồm lệ phí trước bạ 2%, lệ phí đăng ký và biển số, phí công chứng hợp đồng nếu có công chứng. Lệ phí trước bạ chiếm gần hết số tiền. Hai bên nên thỏa thuận ai trả khoản nào và ghi vào giấy mua bán.</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full border-collapse border border-gray-300">
+    <thead class="bg-gray-100">
+      <tr><th class="border border-gray-300 px-4 py-3">Khoản</th><th class="border border-gray-300 px-4 py-3">Mức</th><th class="border border-gray-300 px-4 py-3">Căn cứ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="border border-gray-300 px-4 py-3">Lệ phí trước bạ</td><td class="border border-gray-300 px-4 py-3">2% giá trị còn lại của xe</td><td class="border border-gray-300 px-4 py-3">Nghị định 10/2022/NĐ-CP, đã sửa bởi Nghị định 175/2025/NĐ-CP</td></tr>
+      <tr><td class="border border-gray-300 px-4 py-3">Lệ phí đăng ký, biển số</td><td class="border border-gray-300 px-4 py-3">Mức cấp đổi, không phải mức xe mới</td><td class="border border-gray-300 px-4 py-3">Thông tư 155/2025/TT-BTC, hiệu lực 01/01/2026</td></tr>
+      <tr><td class="border border-gray-300 px-4 py-3">Phí công chứng hợp đồng</td><td class="border border-gray-300 px-4 py-3">Tính theo giá trị hợp đồng</td><td class="border border-gray-300 px-4 py-3">Biểu phí công chứng hiện hành</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="mb-4">Về lệ phí đăng ký: mức 14 triệu đồng ở TP.HCM theo Thông tư 155/2025/TT-BTC là mức cấp lần đầu cho xe mới. Theo biểu phí trước đây (Thông tư 60/2023/TT-BTC), xe sang tên nộp mức cấp đổi 150.000 đồng chứ không nộp mức xe mới. Biểu phí mới hạ mức cấp đổi kèm biển xuống 105.000 đồng. Mức áp cho trường hợp của bạn do cán bộ tiếp nhận báo khi nộp hồ sơ.</p>
+
+<h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Ví dụ tính lệ phí trước bạ</h3>
+
+<p class="mb-4">Ví dụ giả định: một xe VF5 Plus có giá trị còn lại, tính theo bảng giá lệ phí trước bạ của TP.HCM và số năm đã dùng, là 300 triệu đồng. Lệ phí trước bạ khi sang tên là 2% × 300 triệu = 6 triệu đồng.</p>
+
+<p class="mb-4">Giá trị còn lại do cơ quan thuế tính theo bảng giá của UBND TP.HCM nhân với tỷ lệ chất lượng còn lại theo năm sử dụng. Con số này không nhất thiết bằng giá hai bên thỏa thuận. Cách tính chi tiết có ở bài <a href="/tin-tuc/le-phi-truoc-ba-xe-dien-cu-2-phan-tram" class="text-gcm-green font-semibold underline">lệ phí trước bạ xe điện cũ 2%</a>.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Ô tô điện cũ có được miễn lệ phí trước bạ không?</h2>
+
+<p class="mb-4">Không. Nghị định 51/2025/NĐ-CP cho ô tô điện chạy pin mức 0% đến hết 28/02/2027, nhưng chỉ với lần nộp lệ phí trước bạ đầu tiên. Xe đã đăng ký một lần, khi sang tên cho chủ thứ hai trở đi, nộp 2% như ô tô xăng.</p>
+
+<p class="mb-4">Đây là chỗ người mua xe điện cũ hay tính thiếu. Nếu bạn đang so giá xe VinFast cũ với xe mới, hãy cộng khoản 2% này vào giá xe cũ. Bảng giá các xe đang bán ở TP.HCM có ở bài <a href="/tin-tuc/gia-xe-vinfast-cu-tphcm" class="text-gcm-green font-semibold underline">giá xe VinFast cũ TP.HCM tháng 12/2026</a>.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Sang tên xe VinFast cũ thuê pin có gì khác?</h2>
+
+<p class="mb-4">Phần đăng ký xe ở công an giống hệt xe mua pin. Khác ở chỗ phải chuyển cả hợp đồng thuê pin sang người mua. Theo điều khoản thuê pin VinFast công bố, khi xe đổi chủ, hợp đồng thuê pin chuyển cho chủ mới, chủ mới ký xác nhận tiếp tục hợp đồng.</p>
+
+<p class="mb-4">Những việc cần làm trước khi giao tiền:</p>
+
+<ul class="list-disc list-inside mb-4 space-y-2">
+  <li>Người bán báo cho VinFast việc bán xe qua tổng đài, email hoặc ứng dụng VinFast.</li>
+  <li>Người bán trả hết phí thuê pin đến ngày chuyển nhượng. Xem hóa đơn thuê pin trên ứng dụng để biết còn nợ không.</li>
+  <li>Thỏa thuận về tiền cọc thuê pin. Theo điều khoản của hãng, khoản cọc chuyển sang chủ mới, nên hai bên tính khoản này vào giá xe.</li>
+  <li>Người mua ký xác nhận tiếp tục hợp đồng thuê pin với VinFast.</li>
+</ul>
+
+<p class="mb-4">Từ 01/05/2026, VinFast không nhận chuyển xe đang thuê pin sang mua pin nữa. Phí thuê pin VF3 và cách tính mốc hòa vốn có ở bài <a href="/tin-tuc/vf3-cu-mua-pin-hay-thue-pin" class="text-gcm-green font-semibold underline">VF3 cũ mua pin hay thuê pin</a>, xe còn nợ hợp đồng xem bài <a href="/tin-tuc/xe-vinfast-cu-con-hop-dong-thue-pin" class="text-gcm-green font-semibold underline">xe VinFast cũ còn hợp đồng thuê pin</a>.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Không sang tên thì bị phạt bao nhiêu?</h2>
+
+<p class="mb-4">Theo Nghị định 168/2024/NĐ-CP (hiệu lực 01/01/2025), không làm thủ tục đăng ký khi đổi chủ xe ô tô bị phạt 4 đến 6 triệu đồng với cá nhân, 8 đến 12 triệu đồng với tổ chức. Người bán không làm thủ tục thu hồi trong 30 ngày cũng có thể bị phạt.</p>
+
+<p class="mb-4">Ngoài tiền phạt, xe chưa sang tên còn kéo theo rủi ro khác. Người bán vẫn đứng tên một chiếc xe mình không còn giữ, nên phạt nguội và tai nạn của chủ mới có thể gửi về người bán. Người mua thì khó bán lại hay làm giấy tờ vay vốn với xe không đứng tên mình.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Mua xe VinFast cũ qua Lướt Auto</h2>
+
+<p class="mb-4">Mỗi tin trên trang <a href="/xe-vinfast-cu" class="text-gcm-green font-semibold underline">xe VinFast cũ TP.HCM</a> ghi sẵn mua pin hay thuê pin, loại biển và số km, để bạn biết trước phần giấy tờ phải làm. Trước khi đặt cọc, nhắn <a href="https://zalo.me/0916513720" class="text-gcm-green font-semibold underline">Zalo Lướt Auto 0916 513 720</a> để hỏi về giấy tờ của chiếc xe bạn đang xem. Nếu bạn là người bán, xem trang <a href="/xe-vinfast-cu/dang-ban" class="text-gcm-green font-semibold underline">bán, ký gửi xe VinFast cũ</a>.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Câu hỏi thường gặp</h2>
+
+<h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Mua ô tô cũ có bắt buộc sang tên không?</h3>
+
+<p class="mb-4">Có. Người bán phải làm thủ tục thu hồi trong 30 ngày kể từ ngày làm giấy tờ mua bán, sau đó người mua đăng ký sang tên. Không làm thì cả hai bên đều có thể bị phạt theo Nghị định 168/2024/NĐ-CP.</p>
+
+<h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Biển số xe có theo xe khi bán không?</h3>
+
+<p class="mb-4">Không. Từ năm 2025 biển số là biển định danh của chủ xe. Khi bán, biển bị thu hồi và được giữ cho người bán 5 năm để cấp lại khi họ đăng ký xe khác. Người mua được cấp biển của mình, hoặc biển định danh đang được giữ cho họ.</p>
+
+<h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Sang tên xe có phải đăng kiểm lại không?</h3>
+
+<p class="mb-4">Không phải kiểm định lại chỉ vì đổi chủ, vì giấy chứng nhận kiểm định gắn với số khung, số máy. Người mua nên nhận lại giấy chứng nhận kiểm định còn hạn từ người bán cùng lúc với giấy tờ mua bán.</p>
+
+<h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Bảo hiểm bắt buộc của chủ cũ có chuyển sang người mua không?</h3>
+
+<p class="mb-4">Không nên trông vào việc đó. Theo Nghị định 67/2023/NĐ-CP, khi bán xe, chủ cũ được chấm dứt hợp đồng bảo hiểm và nhận lại phí của thời gian còn lại. Người mua nên mua bảo hiểm trách nhiệm dân sự mới đứng tên mình.</p>
+
+<h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Có làm sang tên xe hoàn toàn trên mạng được không?</h3>
+
+<p class="mb-4">Chưa hoàn toàn. Bước thu hồi của người bán làm trực tuyến toàn trình được. Bước đăng ký của người mua vẫn phải đưa xe đến công an để kiểm tra số máy, số khung, nên chỉ làm trực tuyến một phần.</p>
+
+<h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Căn cứ pháp lý và nguồn</h2>
+
+<ul class="list-disc list-inside mb-4 space-y-2">
+  <li>Thông tư 79/2024/TT-BCA về cấp, thu hồi chứng nhận đăng ký xe, biển số xe, hiệu lực 01/01/2025; sửa đổi bởi Thông tư 13/2025/TT-BCA và 51/2025/TT-BCA, hợp nhất tại <a href="https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm" class="text-gcm-green font-semibold underline">Văn bản hợp nhất 41/VBHN-BCA ngày 11/09/2025</a>.</li>
+  <li>Thông tư 37/2026/TT-BCA, hiệu lực 08/06/2026, và Thông tư 62/2026/TT-BCA, hiệu lực 18/05/2026 (tóm tắt của <a href="https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html" class="text-gcm-green font-semibold underline">LuatVietnam</a> và <a href="https://congan.ninhbinh.gov.vn/mot-so-diem-moi-noi-bat-trong-thuc-hien-cai-cach-hanh-chinh-tren-linh-vuc-dang-ky-xe-theo-thong-tu-so-622026tt-bca-cua-bo-cong-an" class="text-gcm-green font-semibold underline">Công an tỉnh Ninh Bình</a>).</li>
+  <li>Nghị định 10/2022/NĐ-CP về lệ phí trước bạ, sửa đổi bởi Nghị định 51/2025/NĐ-CP (hiệu lực 01/03/2025) và Nghị định 175/2025/NĐ-CP (hiệu lực 01/07/2025). <a href="https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-51-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250302081211221.htm" class="text-gcm-green font-semibold underline">Nghị định 51/2025/NĐ-CP trên trang Chính phủ</a>.</li>
+  <li>Thông tư 155/2025/TT-BTC về lệ phí đăng ký, cấp biển số xe, hiệu lực 01/01/2026 (<a href="https://luatvietnam.vn/tin-van-ban-moi/le-phi-dang-ky-cap-bien-so-xe-tu-01-01-2026-186-106283-article.html" class="text-gcm-green font-semibold underline">tóm tắt mức phí của LuatVietnam</a>).</li>
+  <li>Nghị định 168/2024/NĐ-CP về xử phạt vi phạm hành chính trong giao thông đường bộ, hiệu lực 01/01/2025.</li>
+  <li>Nghị định 67/2023/NĐ-CP về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới.</li>
+  <li>Điều khoản thuê pin ô tô điện trên vinfastauto.com.</li>
+</ul>
+
+<p class="mb-4"><em>Thông tin cập nhật đến ngày 05/12/2026. Quy định đăng ký xe thay đổi nhiều trong năm 2025 và 2026, nên trước khi nộp hồ sơ, bạn hỏi lại công an phường nơi làm thủ tục.</em></p>`,
+  },
 ];
